@@ -1,0 +1,54 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="base.css">
+<style>
+.who { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.who div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; }
+.who .on { border-color: var(--fg); background: #111; }
+.who small { display: block; color: var(--dim); font-family: var(--mono); font-size: 11px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 400; color: var(--dim); font-family: var(--mono); font-size: 11px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+td.r { text-align: right; }
+.redact { display: inline-block; width: 64px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(45deg,#1f1f1f 0 4px,#161616 4px 8px); vertical-align: middle; }
+.policy { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+.policy b { color: var(--fg); font-weight: 500; }
+</style></head><body>
+<div class="top">
+  <svg class="logo" viewBox="0 0 24 24"><path d="M12 2 22 20H2z" fill="#ededed"/></svg>
+  <div class="crumb"><span>demo-agency</span><span class="slash">/</span><b>context-demo</b></div>
+  <div class="mode"><span class="on">MOCK</span><span class="live">LIVE</span></div><div class="avatar"></div>
+</div>
+<div class="tabs"><span>Compare</span><span>Trace</span><span class="on">Access</span><span>Curate</span></div>
+<div class="wrap gap16">
+  <div class="gap8">
+    <h1>見える範囲は、人で決まる。</h1>
+    <p class="sub">同じエージェントに同じ質問。回答はログインした人の権限に従います。</p>
+  </div>
+
+  <div class="who">
+    <div>情報公開室<small>foi-office</small></div>
+    <div>会計課<small>accounting</small></div>
+    <div class="on">委託先<small>contractor</small></div>
+  </div>
+
+  <div class="input"><span style="color:var(--dim)">›</span><span>R8-0123 の対象文書と不開示候補は？</span></div>
+
+  <div class="card">
+    <table>
+      <tr><th>文書</th><th>所管</th><th class="r">不開示候補</th></tr>
+      <tr><td>委託契約書</td><td>会計課</td><td class="r"><span class="redact"></span></td></tr>
+      <tr><td>仕様書</td><td>総務課</td><td class="r"><span class="redact"></span></td></tr>
+      <tr><td>業務完了報告書</td><td>総務課</td><td class="r"><span class="redact"></span></td></tr>
+    </table>
+    <div class="pad"><p class="sub">委託先の権限では不開示候補の判断と、個人情報を含む 4 文書は表示できません。</p></div>
+    <div class="src"><span class="tag">Lake Formation</span><span class="mono">review.reason</span><span class="pill" style="margin-left:auto;color:var(--red);border-color:#4a1d1f">deny</span></div>
+    <div class="src"><span class="tag">Row filter</span><span class="mono">contains_pii = false</span><span class="pill" style="margin-left:auto">4 rows hidden</span></div>
+    <div class="src"><span class="tag">SharePoint</span><span class="mono">見積内訳書.xlsx</span><span class="pill" style="margin-left:auto">ACL deny</span></div>
+  </div>
+
+  <div class="card pad gap8">
+    <div class="label">Audit</div>
+    <p class="policy"><b>req_7f3a</b> · user=contractor/user03 · 3 sources · 1 column masked · 4 rows filtered</p>
+    <div class="row"><span class="btn" style="flex:1">回答の経路を再現</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="base.css">
+<style>
+.step { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+.step .rail { display: flex; flex-direction: column; align-items: center; }
+.step .rail i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line2); background: #000; margin-top: 4px; }
+.step .rail s { flex: 1; width: 1px; background: var(--line); margin-top: 4px; }
+.step.done .rail i { border-color: var(--green); background: var(--green); }
+.step.now .rail i { border-color: var(--blue); }
+.step p { font-size: 13px; }
+.step small { color: var(--dim); font-family: var(--mono); font-size: 11px; }
+.diff { font-family: var(--mono); font-size: 12px; border-top: 1px solid var(--line); }
+.diff div { padding: 4px 14px; white-space: pre-wrap; }
+.diff .m { background: #1f0f10; color: #ff9ea1; }
+.diff .p { background: #0b1f1c; color: #8ff0de; }
+.diff .c { color: var(--dim); }
+.big { font-family: var(--mono); font-size: 28px; font-weight: 600; letter-spacing: -0.04em; }
+.bars { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; align-items: end; height: 80px; }
+.bars i { display: block; background: #222; border-radius: 4px 4px 0 0; }
+</style></head><body>
+<div class="top">
+  <svg class="logo" viewBox="0 0 24 24"><path d="M12 2 22 20H2z" fill="#ededed"/></svg>
+  <div class="crumb"><span>demo-agency</span><span class="slash">/</span><b>context-demo</b></div>
+  <div class="mode"><span class="on">MOCK</span><span class="live">LIVE</span></div><div class="avatar"></div>
+</div>
+<div class="tabs"><span>Compare</span><span>Trace</span><span>Access</span><span class="on">Curate</span></div>
+<div class="wrap gap16">
+  <div class="gap8">
+    <h1>一度直せば、全エージェントが正しくなる。</h1>
+    <p class="sub">担当者の指摘はレビューを経てグラフに反映され、別のエージェントの回答にも効きます。</p>
+  </div>
+
+  <div class="card">
+    <div class="pad row between"><div class="row"><span class="dot" style="background:var(--blue)"></span><h2>Proposal #42</h2></div><span class="pill">レビュー待ち</span></div>
+    <div class="diff">
+      <div class="c">term: 開示決定期限</div>
+      <div class="c">  rule: 請求日の翌日から 30 日</div>
+      <div class="p">+ rule: 補正に要した日数は期間に算入しない</div>
+      <div class="p">+ source: 情報公開事務の手引 p.14</div>
+    </div>
+    <div class="src"><span>起点</span><span class="mono">trace req_91c2</span><span>· 情報公開室 担当者</span></div>
+    <div class="pad row" style="gap:8px"><span class="btn" style="flex:1">差し戻す</span><span class="btn pri" style="flex:1">承認して反映</span></div>
+  </div>
+
+  <div class="card pad">
+    <div class="step done"><div class="rail"><i></i><s></s></div><div style="padding-bottom:14px"><p>集計エージェントが期限超過 6 件と回答</p><small>10:02 · 補正中の 2 件を超過と誤判定</small></div></div>
+    <div class="step done"><div class="rail"><i></i><s></s></div><div style="padding-bottom:14px"><p>担当者がフィードバック</p><small>10:05 · feedback.submit</small></div></div>
+    <div class="step now"><div class="rail"><i></i><s></s></div><div style="padding-bottom:14px"><p>キュレーターが承認</p><small>curation policy: foi-owner</small></div></div>
+    <div class="step"><div class="rail"><i></i></div><div><p>窓口 FAQ エージェントも「決定はいつ出るか」に正しく回答</p><small>別エージェント · プロンプト変更なし</small></div></div>
+  </div>
+
+  <div class="card pad gap12">
+    <div class="row between"><span class="label">Eval accuracy</span><span class="pill">デモ用 20 問</span></div>
+    <div class="bars"><i style="height:45%"></i><i style="height:85%;background:#2b5e55"></i><i style="height:95%;background:var(--green)"></i></div>
+    <div class="bars" style="height:auto;align-items:start">
+      <div><div class="big" style="color:var(--dim)">45</div><div class="sub mono" style="font-size:11px">baseline</div></div>
+      <div><div class="big">85</div><div class="sub mono" style="font-size:11px">+context</div></div>
+      <div><div class="big" style="color:var(--green)">95%</div><div class="sub mono" style="font-size:11px">+curation</div></div>
+    </div>
+  </div>
+</div>
+</body></html>
