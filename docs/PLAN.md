@@ -48,6 +48,7 @@ flowchart LR
 | GET | `/api/proposals` | 修正提案の一覧 |
 | POST | `/api/proposals/:id/approve` / `reject` | 承認・差し戻し |
 | GET | `/api/audit/:requestId` | 回答の経路 |
+| POST | `/api/reset` | デモの状態を初期化（MOCK のみ） |
 
 `/api/ask` の入力: `{ scenario, question, agent: "baseline" | "context", role }`
 
@@ -63,7 +64,7 @@ SSE のイベント:
 型は zod で定義し、MSW のハンドラーと画面の両方で使う。
 
 ## MOCK / LIVE の切り替え
-- MOCK: MSW が `/api/*` を受けて、収録データを本番と同じ間隔で SSE として流す。状態（承認済みの提案など）は sessionStorage に保存し、「リセット」で初期化する
+- MOCK: MSW が `/api/*` を受けて、収録データを本番と同じ間隔で SSE として流す。状態（承認済みの提案など）は sessionStorage に保存し、ヘッダーのリセットボタンで初期化する。`?speed=` で待ち時間を変えられる
 - LIVE: API の接続先を設定で切り替える（第2段階で実装）
 - 切り替えは画面右上のトグル。URL の `?mode=live` でも指定できる
 
@@ -79,7 +80,7 @@ aws-context-demo/
 ```
 
 ## 進め方
-### 第1段階（今回）
+### 第1段階（完了）
 1. リポジトリ作成、計画と README をコミット
 2. `web/` の足場（Next.js・Tailwind・Geist・MSW）と共通レイアウト（ヘッダー・タブ・MOCK/LIVE トグル）
 3. API の型と MSW のハンドラー、収録データ
@@ -88,8 +89,8 @@ aws-context-demo/
 6. `infra/`: S3 + CloudFront の CDK（デプロイはユーザーが実行）
 7. GitHub Actions: lint・型チェック・テスト・ビルド
 
-### 第2段階（後で）
-- 合成データと文書、AWS Context のグラフ構築、エージェント、Cognito、LIVE 接続、収録データの更新
+### 第2段階以降
+[ROADMAP.md](ROADMAP.md) にまとめています（検証 → 合成データ → グラフ → エージェント → 権限 → 修正の反映 → 画面の接続 → 収録データの更新 → 仕上げ）。
 
 ## リスク
 - AWS Context は GA 直後のため、MCP ツール名や引数は第2段階でドキュメントを確認して決める。API の形は画面側に合わせて先に固定し、差分はエージェント側で吸収する

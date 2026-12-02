@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #000;
+  --color-bg2: #0a0a0a;
+  --color-card: #0a0a0a;
+  --color-line: #1f1f1f;
+  --color-line2: #2e2e2e;
+  --color-fg: #ededed;
+  --color-mute: #a1a1a1;
+  --color-dim: #6b6b6b;
+  --color-blue: #0a72ef;
+  --color-sky: #52a8ff;
+  --color-green: #45dec4;
+  --color-red: #ff6166;
+  --color-amber: #f5a524;
+  --color-violet: #8e4ec6;
+  --font-sans: var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Noto Sans Mono CJK JP", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.redact {
+  background: repeating-linear-gradient(45deg, #1f1f1f 0 4px, #161616 4px 8px);
+}
+
+.dotgrid {
+  background-image: radial-gradient(#1c1c1c 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
